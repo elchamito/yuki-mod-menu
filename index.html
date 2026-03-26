@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <style>
+        body { margin: 0; background: transparent; overflow: hidden; font-family: 'Segoe UI', sans-serif; }
+        
+        #yuki-floater {
+            width: 65px; height: 65px;
+            background: rgba(20, 20, 20, 0.9) url('https://i.imgur.com/vHqQZfL.png') center/cover;
+            border-radius: 50%; position: fixed; top: 40%; left: 10px; z-index: 999999;
+            border: 3px solid #bc00ff; box-shadow: 0 0 15px #bc00ff; touch-action: none;
+        }
+
+        #menu-panel {
+            display: none; width: 230px; background: rgba(10, 10, 10, 0.98);
+            border: 2px solid #bc00ff; border-radius: 15px; position: fixed;
+            top: 25%; left: 85px; z-index: 1000000; padding: 12px; color: white;
+        }
+
+        .header { color: #bc00ff; font-weight: bold; text-align: center; margin-bottom: 10px; font-size: 14px; }
+
+        .btn {
+            width: 100%; padding: 10px; margin: 5px 0; background: #222; border: 1px solid #444;
+            color: #ccc; border-radius: 8px; font-size: 11px; font-weight: bold;
+            display: flex; justify-content: space-between; align-items: center; cursor: pointer;
+        }
+
+        /* Colores de estado */
+        .btn.active { background: #1b5e20; border-color: #4caf50; color: #fff; }
+        .btn-close { background: #b71c1c !important; color: white !important; margin-top: 10px; justify-content: center; }
+        
+        .status-dot { width: 8px; height: 8px; border-radius: 50%; background: #555; }
+        .active .status-dot { background: #00ff08; box-shadow: 0 0 5px #00ff08; }
+    </style>
+</head>
+<body>
+
+<div id="yuki-floater"></div>
+
+<div id="menu-panel">
+    <div class="header">❄️ YUKI ALPHA V2 ❄️</div>
+    
+    <button class="btn" onclick="toggle(this)">🎯 AUTO-HEAD (NUCA) <div class="status-dot"></div></button>
+    <button class="btn" onclick="toggle(this)">👕 AIM PECHO (SEGURO) <div class="status-dot"></div></button>
+    <button class="btn" onclick="toggle(this)">👣 AIM PIES (TROLL) <div class="status-dot"></div></button>
+    
+    <hr style="border: 0.5px solid #333; margin: 10px 0;">
+    
+    <button class="btn" onclick="toggle(this)">⚡ SPEED RUN X2 <div class="status-dot"></div></button>
+    
+    <button class="btn btn-close" onclick="cerrar()">CERRAR PANEL</button>
+</div>
+
+<script>
+    const floater = document.getElementById('yuki-floater');
+    const panel = document.getElementById('menu-panel');
+    let isMoving = false;
+
+    function toggle(e) { e.classList.toggle('active'); }
+    function cerrar() { panel.style.display = 'none'; }
+
+    // Movimiento del redondito
+    floater.addEventListener('touchmove', (e) => {
+        isMoving = true;
+        let t = e.touches[0];
+        floater.style.left = (t.clientX - 32) + 'px';
+        floater.style.top = (t.clientY - 32) + 'px';
+    });
+
+    floater.addEventListener('touchend', () => { setTimeout(() => isMoving = false, 100); });
+
+    floater.addEventListener('click', () => {
+        if (!isMoving) panel.style.display = (panel.style.display === 'block') ? 'none' : 'block';
+    });
+</script>
+</body>
+</html>
